@@ -54,7 +54,7 @@ Notes:
 
 ### Step 1: Subnet the IPv4 network (VLSM)
 
-You get **192.168.50.0/24**. Subnet it with VLSM: give the largest subnet the first addresses, then the next largest, and so on. Leave room for one future point-to-point link (2 hosts).
+You get **10.0.0.0/24**. Subnet it with VLSM: give the largest subnet the first addresses, then the next largest, and so on. Leave room for one future point-to-point link (2 hosts).
 
 | Subnet | Hosts needed | Network / prefix | Subnet mask | First usable | Last usable | Broadcast |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -66,6 +66,14 @@ You get **192.168.50.0/24**. Subnet it with VLSM: give the largest subnet the fi
 1. How many host bits does LAN A need, and why not one fewer? **Answer:**
 2. How many usable addresses are left over in LAN B after the 25 hosts? **Answer:**
 3. Write the LAN A mask in binary (last octet only). **Answer:**
+
+### Step 1b: If the teacher gives you the whole 10.0.0.0/8
+
+1. What kind of address is 10.0.0.0/8 (class, public or private, which range)? **Answer:**
+2. How many /24 subnets fit in 10.0.0.0/8? How many /26 subnets? **Answer:**
+3. Write the network address of the 3rd /24 subnet and of the 300th /24 subnet. **Answer:**
+4. Going from /8 to LAN A's /26, how many bits did you borrow? Does LAN A's network address or mask change? **Answer:**
+5. A host has the address 10.1.2.200/26. Give its network address, broadcast address and range of usable hosts. **Answer:**
 
 ### Step 2: Fill in the addressing table
 
@@ -151,7 +159,7 @@ Do this on **R1, S1 and S2**.
 
 ### Step 3: Configure PC-A with a static address first
 
-Give PC-A a static address of `192.168.50.10` with the correct mask, gateway and DNS server. Use either the GUI (`ncpa.cpl`) or `netsh` in an **administrator** command prompt. You switch it to DHCP in Part 5.
+Give PC-A a static address of `10.0.0.10` with the correct mask, gateway and DNS server. Use either the GUI (`ncpa.cpl`) or `netsh` in an **administrator** command prompt. You switch it to DHCP in Part 5.
 
 ### Step 4: Verify with at least five show commands
 
@@ -177,8 +185,8 @@ Fill in the table with what you see:
 
 ### Step 1: DHCP server for LAN A
 
-- Exclude `192.168.50.1`–`192.168.50.10`.
-- Pool name `LAN-A`: the network, default router `192.168.50.1`, DNS server `192.168.50.1`, domain name `skills.lab`.
+- Exclude `10.0.0.1`–`10.0.0.10`.
+- Pool name `LAN-A`: the network, default router `10.0.0.1`, DNS server `10.0.0.1`, domain name `skills.lab`.
 
 ### Step 2: DNS server
 
